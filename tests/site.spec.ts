@@ -5,6 +5,7 @@ import { expect, test } from './fixtures';
 // a short title would also hit a longer title or a bullet that contains it.
 import {
   EDUCATION_ENTRIES,
+  ENTREPRENEURSHIP_ENTRIES,
   EXPERIENCE_ENTRIES,
   PORTFOLIO_ENTRIES,
   PROFILE,
@@ -82,7 +83,11 @@ test.describe('Contractor Site', () => {
 
   test('experience tab is selected on load', async ({ page }) => {
     const tabs = page.locator('#resume').getByRole('tab');
-    await expect(tabs).toHaveText(['Experience', 'Portfolio']);
+    await expect(tabs).toHaveText([
+      'Experience',
+      'Entrepreneurship',
+      'Portfolio',
+    ]);
     await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
   });
 
@@ -99,6 +104,23 @@ test.describe('Contractor Site', () => {
       });
       await expect(portfolioLink).toBeVisible();
       await expect(portfolioLink).toHaveAttribute('target', '_blank');
+    }
+  });
+
+  test('resume section has the entrepreneurship entries', async ({ page }) => {
+    const resume = page.locator('#resume');
+    await resume.getByRole('tab', { name: 'Entrepreneurship' }).click();
+    await expect(page).toHaveURL(/#entrepreneurship$/);
+    const panel = resume.getByRole('tabpanel', { name: 'Entrepreneurship' });
+    for (const entry of ENTREPRENEURSHIP_ENTRIES) {
+      await expect(
+        panel.getByText(entry.company, { exact: true })
+      ).toBeVisible();
+      for (const description of entry.descriptions) {
+        await expect(
+          panel.getByText(description, { exact: true })
+        ).toBeVisible();
+      }
     }
   });
 

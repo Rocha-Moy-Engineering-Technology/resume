@@ -4,6 +4,7 @@ import ExperienceColumn from '../../src/state/adapters/inbound/ExperienceColumn.
 import {
   PROFILE,
   EXPERIENCE_ENTRIES,
+  ENTREPRENEURSHIP_ENTRIES,
   PORTFOLIO_ENTRIES,
 } from '../../src/types/resume';
 import { createFakeNavigationPort } from '../../src/__tests__/fakes/navigation';
@@ -20,6 +21,10 @@ function experienceTab(): HTMLElement {
   return screen.getByRole('tab', { name: 'Experience' });
 }
 
+function entrepreneurshipTab(): HTMLElement {
+  return screen.getByRole('tab', { name: 'Entrepreneurship' });
+}
+
 function portfolioTab(): HTMLElement {
   return screen.getByRole('tab', { name: 'Portfolio' });
 }
@@ -30,11 +35,12 @@ describe('ExperienceColumn', () => {
     expect(container.querySelector('#resume')).toBeInTheDocument();
   });
 
-  it('renders Experience then Portfolio as tabs', () => {
+  it('renders Experience, Entrepreneurship, then Portfolio as tabs', () => {
     renderColumn();
     const tabs = screen.getAllByRole('tab');
     expect(tabs.map((tab) => tab.textContent?.trim())).toEqual([
       'Experience',
+      'Entrepreneurship',
       'Portfolio',
     ]);
     expect(screen.getByRole('tablist')).toContainElement(tabs[0]);
@@ -117,6 +123,25 @@ describe('ExperienceColumn', () => {
     expect(screen.getByText(EXPERIENCE_ENTRIES[0].title)).not.toBeVisible();
   });
 
+  it('shows each company on clicking Entrepreneurship', async () => {
+    renderColumn();
+    await fireEvent.click(entrepreneurshipTab());
+
+    expect(entrepreneurshipTab()).toHaveAttribute('aria-selected', 'true');
+    expect(experienceTab()).toHaveAttribute('aria-selected', 'false');
+    const panel = screen.getByRole('tabpanel', { name: 'Entrepreneurship' });
+    for (const entry of ENTREPRENEURSHIP_ENTRIES) {
+      expect(panel).toHaveTextContent(entry.company);
+      for (const description of entry.descriptions) {
+        expect(panel).toHaveTextContent(description);
+      }
+      for (const technology of entry.technologies) {
+        expect(panel).toHaveTextContent(technology);
+      }
+    }
+    expect(screen.getByText(EXPERIENCE_ENTRIES[0].title)).not.toBeVisible();
+  });
+
   it('returns to experience on clicking Experience', async () => {
     renderColumn();
     await fireEvent.click(portfolioTab());
@@ -129,6 +154,10 @@ describe('ExperienceColumn', () => {
   it('moves selection and focus with the arrow keys', async () => {
     renderColumn();
     await fireEvent.keyDown(experienceTab(), { key: 'ArrowRight' });
+    expect(entrepreneurshipTab()).toHaveAttribute('aria-selected', 'true');
+    expect(entrepreneurshipTab()).toHaveFocus();
+
+    await fireEvent.keyDown(entrepreneurshipTab(), { key: 'ArrowRight' });
     expect(portfolioTab()).toHaveAttribute('aria-selected', 'true');
     expect(portfolioTab()).toHaveFocus();
 

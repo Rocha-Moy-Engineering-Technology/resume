@@ -59,6 +59,25 @@ test('Switch languages and reopen the shared Portuguese URL', async ({
       await expect(panel.getByText(description, { exact: true })).toBeVisible();
     }
   }
+  await page
+    .getByRole('tab', { name: 'Empreendedorismo', exact: true })
+    .click();
+  await expect(page).toHaveURL('/?lang=pt-BR#entrepreneurship');
+  const ventures = page.getByRole('tabpanel', {
+    name: 'Empreendedorismo',
+    exact: true,
+  });
+  for (const entry of resume.entrepreneurship) {
+    await expect(
+      ventures.getByText(entry.company, { exact: true })
+    ).toBeVisible();
+    for (const description of entry.descriptions) {
+      await expect(
+        ventures.getByText(description, { exact: true })
+      ).toBeVisible();
+    }
+  }
+  await captureEvidence(page, testInfo, 'Portuguese entrepreneurship');
   await page.getByRole('tab', { name: 'Portfólio', exact: true }).click();
   for (const entry of resume.portfolio) {
     await expect(

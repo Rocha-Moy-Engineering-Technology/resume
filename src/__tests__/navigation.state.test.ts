@@ -21,6 +21,8 @@ describe('resume navigation state', () => {
     const port = createFakeNavigationPort('#Portfolio');
     const controller = createNavigationController(port);
     expect(controller.activeTab).toBe(ResumeTab.Portfolio);
+    port.changeHash('#entrepreneurship');
+    expect(controller.activeTab).toBe(ResumeTab.Entrepreneurship);
     port.changeHash('#experience');
     expect(controller.activeTab).toBe(ResumeTab.Experience);
     port.changeHash('#ignored');
@@ -41,9 +43,14 @@ describe('resume navigation state', () => {
     const port = createFakeNavigationPort();
     const controller = createNavigationController(port);
     expect(controller.key('ArrowRight', 0)).toBe(true);
+    expect(controller.activeTab).toBe(ResumeTab.Entrepreneurship);
+    expect(controller.key('ArrowRight', 1)).toBe(true);
     expect(controller.activeTab).toBe(ResumeTab.Portfolio);
-    expect(controller.key('End', 1)).toBe(true);
-    expect(port.focusedTabs).toEqual([1, 1]);
-    expect(port.replacedHashes).toEqual([ResumeTab.Portfolio]);
+    expect(controller.key('End', 2)).toBe(true);
+    expect(port.focusedTabs).toEqual([1, 2, 2]);
+    expect(port.replacedHashes).toEqual([
+      ResumeTab.Entrepreneurship,
+      ResumeTab.Portfolio,
+    ]);
   });
 });

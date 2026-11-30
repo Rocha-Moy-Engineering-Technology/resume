@@ -18,6 +18,11 @@
   // svelte-ignore state_referenced_locally
   const controller = createNavigationController(port);
   const activeTab = $derived(controller.activeTab);
+  // Experience and Entrepreneurship share one entry layout.
+  const rolePanels = $derived([
+    { tab: ResumeTab.Experience, entries: resume.experience },
+    { tab: ResumeTab.Entrepreneurship, entries: resume.entrepreneurship },
+  ]);
   onDestroy(controller.destroy);
 
   function onTabKeydown(event: KeyboardEvent, index: number): void {
@@ -36,6 +41,8 @@
       its own top rule rather than doubling it.
       Sticky on wide screens only, where the profile column sits beside this one
       and the list can run long; on phones the tabs scroll away with the page.
+      The three tab names fit from 375 pixels up; on narrower screens the tab
+      row scrolls sideways instead of widening the page.
     -->
     <div
       class="bg-canvas-veil z-10 -mt-3 pt-3 backdrop-blur-xl lg:sticky lg:top-[3.75rem]"
@@ -43,7 +50,7 @@
       <div
         role="tablist"
         aria-label={copy.sections}
-        class="border-line flex items-end gap-5 border-b sm:gap-10"
+        class="border-line flex [scrollbar-width:none] items-end gap-4 overflow-x-auto border-b sm:gap-8 [&::-webkit-scrollbar]:hidden"
       >
         {#each RESUME_TABS as tab, i (tab.id)}
           {@const selected = activeTab === tab.id}
@@ -58,7 +65,7 @@
             onclick={() => controller.select(tab.id)}
             onkeydown={(event) => onTabKeydown(event, i)}
             class={[
-              'display relative cursor-pointer pb-3 text-[1.25rem] transition-colors duration-150 sm:text-[2.125rem]',
+              'display relative shrink-0 cursor-pointer pb-3 text-base transition-colors duration-150 sm:text-[1.625rem] lg:text-[1.5rem] xl:text-[1.75rem]',
               selected ? 'text-ink' : 'text-ink-faint hover:text-ink-soft',
             ]}
           >
@@ -66,7 +73,7 @@
             <span
               aria-hidden="true"
               class={[
-                'bg-ink ease-out-soft absolute -bottom-px left-0 h-0.5 w-full origin-left transition-transform duration-300',
+                'bg-ink ease-out-soft absolute bottom-0 left-0 h-0.5 w-full origin-left transition-transform duration-300',
                 selected ? 'scale-x-100' : 'scale-x-0',
               ]}
             ></span>
@@ -75,41 +82,43 @@
       </div>
     </div>
 
-    <div
-      role="tabpanel"
-      id="panel-{ResumeTab.Experience}"
-      aria-labelledby="tab-{ResumeTab.Experience}"
-      hidden={activeTab !== ResumeTab.Experience}
-      class="[&>article:first-child]:border-t-0"
-    >
-      {#each resume.experience as entry (entry.title)}
-        <article class="entry py-8">
-          <div
-            class="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-6"
-          >
-            <h3 class="entry-title text-[1.5rem] sm:text-[1.75rem]">
-              {entry.title}
-            </h3>
-            <span class="label shrink-0 tabular-nums">{entry.dates}</span>
-          </div>
-          <p class="label text-ink mt-2">{entry.company}</p>
-          <ul class="text-ink-soft mt-5 space-y-2.5 text-[0.9375rem]">
-            {#each entry.descriptions as desc, j (j)}
-              <li
-                class="before:bg-ink-faint relative pl-5 before:absolute before:top-[0.7em] before:left-0 before:h-[3px] before:w-[3px] before:content-['']"
-              >
-                {desc}
-              </li>
-            {/each}
-          </ul>
-          <div class="mt-6 flex flex-wrap gap-2">
-            {#each entry.technologies as tech (tech)}
-              <span class="chip cursor-default">{tech}</span>
-            {/each}
-          </div>
-        </article>
-      {/each}
-    </div>
+    {#each rolePanels as panel (panel.tab)}
+      <div
+        role="tabpanel"
+        id="panel-{panel.tab}"
+        aria-labelledby="tab-{panel.tab}"
+        hidden={activeTab !== panel.tab}
+        class="[&>article:first-child]:border-t-0"
+      >
+        {#each panel.entries as entry (entry.company + entry.title)}
+          <article class="entry py-8">
+            <div
+              class="flex flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-6"
+            >
+              <h3 class="entry-title text-[1.5rem] sm:text-[1.75rem]">
+                {entry.title}
+              </h3>
+              <span class="label shrink-0 tabular-nums">{entry.dates}</span>
+            </div>
+            <p class="label text-ink mt-2">{entry.company}</p>
+            <ul class="text-ink-soft mt-5 space-y-2.5 text-[0.9375rem]">
+              {#each entry.descriptions as desc, j (j)}
+                <li
+                  class="before:bg-ink-faint relative pl-5 before:absolute before:top-[0.7em] before:left-0 before:h-[3px] before:w-[3px] before:content-['']"
+                >
+                  {desc}
+                </li>
+              {/each}
+            </ul>
+            <div class="mt-6 flex flex-wrap gap-2">
+              {#each entry.technologies as tech (tech)}
+                <span class="chip cursor-default">{tech}</span>
+              {/each}
+            </div>
+          </article>
+        {/each}
+      </div>
+    {/each}
 
     <div
       role="tabpanel"

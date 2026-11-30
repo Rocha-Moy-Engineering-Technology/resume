@@ -60,8 +60,15 @@ test.describe('Responsive layout and resume controls', () => {
   }, testInfo) => {
     await page.goto('/');
     const experience = page.getByRole('tab', { name: 'Experience' });
+    const entrepreneurship = page.getByRole('tab', {
+      name: 'Entrepreneurship',
+    });
     const portfolio = page.getByRole('tab', { name: 'Portfolio' });
     await experience.focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(entrepreneurship).toBeFocused();
+    await expect(entrepreneurship).toHaveAttribute('aria-selected', 'true');
+    await expect(page).toHaveURL(/#entrepreneurship$/);
     await page.keyboard.press('ArrowRight');
     await expect(portfolio).toBeFocused();
     await expect(portfolio).toHaveAttribute('aria-selected', 'true');

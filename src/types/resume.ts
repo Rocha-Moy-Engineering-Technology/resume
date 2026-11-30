@@ -304,6 +304,53 @@ export const EXPERIENCE_ENTRIES: readonly ExperienceEntry[] = [
   },
 ] as const;
 
+export const ENTREPRENEURSHIP_ENTRIES: readonly ExperienceEntry[] = [
+  {
+    title: 'Founder & CEO',
+    company: 'Rocha Moy Properties & Capital',
+    dates: '2026',
+    descriptions: [
+      'Founded a buyer-side consortium advisory company in Brazil for property and vehicle purchases, taking it from business definition to a fully licensed company in about two weeks',
+      'Designed a no-inventory, multi-administrator business model covering property, vehicles, and machinery',
+      'Built a ranked partner shortlist from 55 researched consortium administrators and channels, checked against central bank data',
+      'Opened accreditation talks with four consortium administrators and wrote the partnership proposal',
+      "Launched the company's bilingual website, lead capture, and social channels, with AI-agent research verified against primary sources",
+    ],
+    technologies: [
+      'Consortium Brokerage',
+      'Buyer Representation',
+      'Regulatory Licensing',
+      'Partner Due Diligence',
+      'AI Agents',
+      'LLMs',
+      'JavaScript',
+      'Cloudflare Pages',
+    ],
+  },
+  {
+    title: 'Founder & CEO',
+    company: 'Rocha Moy Consulting & Advisory',
+    dates: '2026',
+    descriptions: [
+      'Founded and registered an AI and automation consulting firm in Brazil with four service lines',
+      "Designed the firm's consulting method: an interview-based audit, a four-stage AI-maturity model, and growth-based pricing",
+      'Led a pilot audit of an accounting firm, consolidating nine interviews and 93 evidence files into 136 findings',
+      'Scoped a pre-audit for a 40-person firm serving about 750 clients to choose the interview panel and price the audit',
+      "Built and launched the firm's bilingual website and delivery tooling, including automated interview transcription",
+    ],
+    technologies: [
+      'AI Audit',
+      'Business Transformation',
+      'Process Automation',
+      'AI Agents',
+      'Speech-to-Text',
+      'Python',
+      'Playwright',
+      'Cloudflare Pages',
+    ],
+  },
+] as const;
+
 export const PORTFOLIO_ENTRIES: readonly PortfolioEntry[] = [
   {
     title: 'Pastoral Conscience AI',
@@ -360,6 +407,7 @@ export interface ResumeContent {
     readonly linkedin: string;
   };
   readonly experience: readonly ExperienceEntry[];
+  readonly entrepreneurship: readonly ExperienceEntry[];
   readonly education: readonly EducationEntry[];
   readonly portfolio: readonly PortfolioEntry[];
 }
@@ -368,12 +416,14 @@ export const RESUMES: Readonly<Record<ResumeLanguage, ResumeContent>> = {
   en: {
     profile: PROFILE,
     experience: EXPERIENCE_ENTRIES,
+    entrepreneurship: ENTREPRENEURSHIP_ENTRIES,
     education: EDUCATION_ENTRIES,
     portfolio: PORTFOLIO_ENTRIES,
   },
   'pt-BR': {
     profile: { ...PROFILE, title: PORTUGUESE_CONTENT.title },
     experience: PORTUGUESE_CONTENT.experience,
+    entrepreneurship: PORTUGUESE_CONTENT.entrepreneurship,
     education: PORTUGUESE_CONTENT.education,
     portfolio: PORTUGUESE_CONTENT.portfolio,
   },
