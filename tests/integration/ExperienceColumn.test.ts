@@ -142,14 +142,14 @@ describe('ExperienceColumn', () => {
     expect(screen.getByText(EXPERIENCE_ENTRIES[0].title)).not.toBeVisible();
   });
 
-  it('links each company to its website beside its name', async () => {
+  it('links each company name to its website', async () => {
     renderColumn();
     await fireEvent.click(entrepreneurshipTab());
 
     const panel = screen.getByRole('tabpanel', { name: 'Entrepreneurship' });
     for (const entry of ENTREPRENEURSHIP_ENTRIES) {
       const link = within(panel).getByRole('link', {
-        name: new URL(entry.url ?? '').host,
+        name: entry.company,
       });
       expect(link).toHaveAttribute('href', entry.url);
       expect(link).toHaveAttribute('target', '_blank');

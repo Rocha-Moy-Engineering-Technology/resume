@@ -100,18 +100,33 @@
               </h3>
               <span class="label shrink-0 tabular-nums">{entry.dates}</span>
             </div>
-            <p
-              class="label text-ink mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1"
-            >
-              <span>{entry.company}</span>
+            <p class="label text-ink mt-2">
               {#if entry.url}
                 <a
                   href={entry.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="text-ink-soft hover:text-ink underline underline-offset-4 transition-colors duration-150"
-                  >{new URL(entry.url).host}</a
+                  class="group hover:text-ink-soft inline-flex items-baseline gap-1.5 transition-colors duration-150"
                 >
+                  {entry.company}
+                  <svg
+                    width="11"
+                    height="11"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                    class="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                  >
+                    <path d="M7 17 17 7" />
+                    <path d="M8 7h9v9" />
+                  </svg>
+                </a>
+              {:else}
+                {entry.company}
               {/if}
             </p>
             <ul class="text-ink-soft mt-5 space-y-2.5 text-[0.9375rem]">

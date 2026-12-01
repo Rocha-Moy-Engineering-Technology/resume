@@ -122,7 +122,7 @@ test.describe('Contractor Site', () => {
         ).toBeVisible();
       }
       await expect(
-        panel.getByRole('link', { name: new URL(entry.url ?? '').host })
+        panel.getByRole('link', { name: entry.company, exact: true })
       ).toHaveAttribute('href', entry.url ?? '');
     }
   });
