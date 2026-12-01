@@ -392,16 +392,10 @@ export const PORTUGUESE_CONTENT: Omit<ResumeContent, 'profile'> & {
   ],
   portfolio: [
     {
-      title: 'Pastoral Conscience AI',
-      url: 'https://rocha-moy-engineering-technology.github.io/pastoral_conscience_site/',
-      description:
-        'Construí um sistema de IA de "Consciência Artificial" que gera reflexões espirituais fundamentadas nas Escrituras usando RAG sobre os Salmos e verificadores de consciência baseados em DSPy. Projetei e implementei um pipeline de raciocínio governado com três camadas de verificação: Utilidade (Helpfulness), Fundamentação nos Salmos (Psalm Grounding) e Integridade das Citações (Citation Integrity). O sistema impõe um alinhamento rigoroso de crenças; cada resposta é pontuada, verificada e corrigida antes da entrega. Arquitetura: back-end em Go com arquitetura hexagonal, Gemini File Search API como camada de recuperação, serviços em Python e DSPy para os verificadores de consciência com fallback de modelos, front-end em Next.js com atualizações de progresso em tempo real via SSE e PostgreSQL para persistência de dados.',
-    },
-    {
-      title: 'Cecilia',
+      title: 'Cecilia (beta aberto)',
       url: 'https://mariacecilia.app',
       description:
-        'Construí o Cecilia, um aplicativo de consciência do ciclo para mulheres que querem engravidar ou planejar a família por métodos de percepção da fertilidade, lançado em teste aberto no iPhone, no Android e na web, em inglês, espanhol e português do Brasil. Implementei dois métodos de previsão: o método do Calendário, que estima a janela fértil a partir do histórico de ciclos, e o método Sintotérmico, que combina o tempo do ciclo com a temperatura basal e os sinais do muco cervical, confirmando a fase pós-ovulação somente depois que as duas regras são atendidas. As usuárias registram menstruação, temperatura, muco cervical, testes de ovulação e anotações, e veem o status de fertilidade do dia, um calendário de dias registrados e previstos e um gráfico de temperatura com linha de cobertura (coverline). Arquitetura: API em Go com PostgreSQL, autenticação via WorkOS, cliente em Flutter e Riverpod para iOS, Android, macOS e web, hospedagem Railway Serverless e um site estático multilíngue em Astro no Cloudflare Pages.',
+        'Construí o Cecilia, um aplicativo que ajuda mulheres que estão tentando engravidar ou planejando a família a entender sua fertilidade dia a dia, com métodos naturais de percepção da fertilidade. As mulheres registram o ciclo e os sinais do corpo; o Cecilia mostra se o dia de hoje é provavelmente fértil, prevê os próximos dias e confirma a ovulação somente quando vários sinais concordam. Em beta aberto no iPhone, no Android e na web, em inglês, espanhol e português do Brasil.',
     },
   ],
   title:
