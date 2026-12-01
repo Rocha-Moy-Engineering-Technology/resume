@@ -106,9 +106,8 @@
                   href={entry.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="group hover:text-ink-soft inline-flex items-baseline gap-1.5 transition-colors duration-150"
+                  class="group hover:text-ink-soft inline-flex items-center gap-1.5 transition-colors duration-150"
                 >
-                  {entry.company}
                   <svg
                     width="11"
                     height="11"
@@ -124,6 +123,7 @@
                     <path d="M7 17 17 7" />
                     <path d="M8 7h9v9" />
                   </svg>
+                  {entry.company}
                 </a>
               {:else}
                 {entry.company}
@@ -161,9 +161,8 @@
             href={entry.url}
             target="_blank"
             rel="noopener noreferrer"
-            class="entry-title text-ink-soft group-hover:text-ink inline-flex items-baseline gap-2 text-[1.5rem] transition-colors duration-150 sm:text-[1.75rem]"
+            class="entry-title text-ink-soft group-hover:text-ink inline-flex items-center gap-2 text-[1.5rem] transition-colors duration-150 sm:text-[1.75rem]"
           >
-            {entry.title}
             <svg
               width="14"
               height="14"
@@ -174,11 +173,12 @@
               stroke-linecap="round"
               stroke-linejoin="round"
               aria-hidden="true"
-              class="translate-y-px transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              class="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             >
               <path d="M7 17 17 7" />
               <path d="M8 7h9v9" />
             </svg>
+            {entry.title}
           </a>
           <p class="text-ink-soft mt-4 text-[0.9375rem]">
             {entry.description}
