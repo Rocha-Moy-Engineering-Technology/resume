@@ -100,7 +100,20 @@
               </h3>
               <span class="label shrink-0 tabular-nums">{entry.dates}</span>
             </div>
-            <p class="label text-ink mt-2">{entry.company}</p>
+            <p
+              class="label text-ink mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1"
+            >
+              <span>{entry.company}</span>
+              {#if entry.url}
+                <a
+                  href={entry.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-ink-soft hover:text-ink underline underline-offset-4 transition-colors duration-150"
+                  >{new URL(entry.url).host}</a
+                >
+              {/if}
+            </p>
             <ul class="text-ink-soft mt-5 space-y-2.5 text-[0.9375rem]">
               {#each entry.descriptions as desc, j (j)}
                 <li

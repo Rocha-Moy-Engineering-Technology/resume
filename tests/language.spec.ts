@@ -76,6 +76,9 @@ test('Switch languages and reopen the shared Portuguese URL', async ({
         ventures.getByText(description, { exact: true })
       ).toBeVisible();
     }
+    await expect(
+      ventures.getByRole('link', { name: new URL(entry.url ?? '').host })
+    ).toHaveAttribute('href', entry.url ?? '');
   }
   await captureEvidence(page, testInfo, 'Portuguese entrepreneurship');
   await page.getByRole('tab', { name: 'Portfólio', exact: true }).click();

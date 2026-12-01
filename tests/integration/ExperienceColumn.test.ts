@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/svelte';
+import { fireEvent, render, screen, within } from '@testing-library/svelte';
 import { describe, expect, it } from 'vitest';
 import ExperienceColumn from '../../src/state/adapters/inbound/ExperienceColumn.svelte';
 import {
@@ -140,6 +140,27 @@ describe('ExperienceColumn', () => {
       }
     }
     expect(screen.getByText(EXPERIENCE_ENTRIES[0].title)).not.toBeVisible();
+  });
+
+  it('links each company to its website beside its name', async () => {
+    renderColumn();
+    await fireEvent.click(entrepreneurshipTab());
+
+    const panel = screen.getByRole('tabpanel', { name: 'Entrepreneurship' });
+    for (const entry of ENTREPRENEURSHIP_ENTRIES) {
+      const link = within(panel).getByRole('link', {
+        name: new URL(entry.url ?? '').host,
+      });
+      expect(link).toHaveAttribute('href', entry.url);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  });
+
+  it('shows no website link for an experience role', () => {
+    renderColumn();
+    const panel = screen.getByRole('tabpanel', { name: 'Experience' });
+    expect(within(panel).queryAllByRole('link')).toHaveLength(0);
   });
 
   it('returns to experience on clicking Experience', async () => {

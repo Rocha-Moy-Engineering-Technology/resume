@@ -7,6 +7,8 @@ export interface ExperienceEntry {
   readonly dates: string;
   readonly descriptions: readonly string[];
   readonly technologies: readonly string[];
+  /** The company's own website, shown beside its name. */
+  readonly url?: string;
 }
 
 export interface PortfolioEntry {
@@ -307,14 +309,30 @@ export const EXPERIENCE_ENTRIES: readonly ExperienceEntry[] = [
 export const ENTREPRENEURSHIP_ENTRIES: readonly ExperienceEntry[] = [
   {
     title: 'Founder & CEO',
-    company: 'Rocha Moy Properties & Capital',
+    company: 'Rocha Moy Consulting & Advisory',
+    url: 'https://rmca.ai',
     dates: '2026',
     descriptions: [
-      'Founded a buyer-side consortium advisory company in Brazil for property and vehicle purchases, taking it from business definition to a fully licensed company in about two weeks',
+      'Founded and registered an AI and automation consulting firm in Brazil',
+      "Designed the firm's consulting method: an interview-based audit, a four-stage AI-maturity model, and growth-based pricing",
+      'Leading ongoing audits for accounting firms, turning interviews and evidence files into findings and transformation proposals',
+    ],
+    technologies: [
+      'AI Audit',
+      'Business Transformation',
+      'Process Automation',
+      'AI Agents',
+    ],
+  },
+  {
+    title: 'Founder & CEO',
+    company: 'Rocha Moy Properties & Capital',
+    url: 'https://rmpc.ai',
+    dates: '2026',
+    descriptions: [
+      'Founded a buyer-side consortium advisory company in Brazil for property and vehicle purchases',
       'Designed a no-inventory, multi-administrator business model covering property, vehicles, and machinery',
-      'Built a ranked partner shortlist from 55 researched consortium administrators and channels, checked against central bank data',
-      'Opened accreditation talks with four consortium administrators and wrote the partnership proposal',
-      "Launched the company's bilingual website, lead capture, and social channels, with AI-agent research verified against primary sources",
+      'Currently working with four consortium administrators to become an accredited sales partner',
     ],
     technologies: [
       'Consortium Brokerage',
@@ -323,30 +341,6 @@ export const ENTREPRENEURSHIP_ENTRIES: readonly ExperienceEntry[] = [
       'Partner Due Diligence',
       'AI Agents',
       'LLMs',
-      'JavaScript',
-      'Cloudflare Pages',
-    ],
-  },
-  {
-    title: 'Founder & CEO',
-    company: 'Rocha Moy Consulting & Advisory',
-    dates: '2026',
-    descriptions: [
-      'Founded and registered an AI and automation consulting firm in Brazil with four service lines',
-      "Designed the firm's consulting method: an interview-based audit, a four-stage AI-maturity model, and growth-based pricing",
-      'Led a pilot audit of an accounting firm, consolidating nine interviews and 93 evidence files into 136 findings',
-      'Scoped a pre-audit for a 40-person firm serving about 750 clients to choose the interview panel and price the audit',
-      "Built and launched the firm's bilingual website and delivery tooling, including automated interview transcription",
-    ],
-    technologies: [
-      'AI Audit',
-      'Business Transformation',
-      'Process Automation',
-      'AI Agents',
-      'Speech-to-Text',
-      'Python',
-      'Playwright',
-      'Cloudflare Pages',
     ],
   },
 ] as const;
