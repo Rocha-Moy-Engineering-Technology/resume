@@ -322,6 +322,8 @@ export const ENTREPRENEURSHIP_ENTRIES: readonly ExperienceEntry[] = [
       'Business Transformation',
       'Process Automation',
       'AI Agents',
+      'Engineering',
+      'Technology',
     ],
   },
   {
@@ -330,17 +332,16 @@ export const ENTREPRENEURSHIP_ENTRIES: readonly ExperienceEntry[] = [
     url: 'https://rmpc.ai',
     dates: '2026',
     descriptions: [
-      'Founded a buyer-side consortium and brokerage company in Brazil for property and vehicle purchases',
+      'Founded a technology-driven buyer-side consortium and brokerage company in Brazil for property and vehicle purchases',
       'Designed a no-inventory, multi-administrator business model covering property, vehicles, and machinery, spanning consortium, purchase, and asset coverage',
-      'Currently working with four consortium administrators to become an accredited sales partner',
+      'Currently working with consortium administrators to become an accredited sales partner',
     ],
     technologies: [
       'Consortium Brokerage',
       'Buyer Representation',
       'Regulatory Licensing',
       'Partnerships',
-      'AI Agents',
-      'LLMs',
+      'Technology',
     ],
   },
 ] as const;

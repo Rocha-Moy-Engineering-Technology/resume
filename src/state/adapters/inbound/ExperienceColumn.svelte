@@ -30,6 +30,37 @@
   }
 </script>
 
+<!--
+  A website link spells out its full address so it can be read aloud or
+  copied, led by the outward arrow. Long addresses wrap instead of widening
+  the page.
+-->
+{#snippet siteLink(url: string)}
+  <a
+    href={url}
+    target="_blank"
+    rel="noopener noreferrer"
+    class="group/site text-ink-soft hover:text-ink inline-flex max-w-full items-center gap-1.5 [font-family:var(--font-body)] text-[0.875rem] tracking-normal normal-case underline underline-offset-4 transition-colors duration-150"
+  >
+    <svg
+      width="11"
+      height="11"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+      class="shrink-0 transition-transform duration-200 group-hover/site:translate-x-0.5 group-hover/site:-translate-y-0.5"
+    >
+      <path d="M7 17 17 7" />
+      <path d="M8 7h9v9" />
+    </svg>
+    <span class="min-w-0 break-all">{url}</span>
+  </a>
+{/snippet}
+
 <div id={SectionId.Resume} class="lg:w-3/5">
   <div
     class="mx-auto max-w-[46rem] px-6 py-12 sm:px-8 lg:px-10 lg:py-12 xl:px-14 xl:py-14"
@@ -100,33 +131,12 @@
               </h3>
               <span class="label shrink-0 tabular-nums">{entry.dates}</span>
             </div>
-            <p class="label text-ink mt-2">
+            <p
+              class="label text-ink mt-2 flex flex-wrap items-center gap-x-3 gap-y-1"
+            >
+              <span>{entry.company}</span>
               {#if entry.url}
-                <a
-                  href={entry.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="group hover:text-ink-soft inline-flex items-center gap-1.5 transition-colors duration-150"
-                >
-                  <svg
-                    width="11"
-                    height="11"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    aria-hidden="true"
-                    class="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  >
-                    <path d="M7 17 17 7" />
-                    <path d="M8 7h9v9" />
-                  </svg>
-                  {entry.company}
-                </a>
-              {:else}
-                {entry.company}
+                {@render siteLink(entry.url)}
               {/if}
             </p>
             <ul class="text-ink-soft mt-5 space-y-2.5 text-[0.9375rem]">
@@ -156,30 +166,13 @@
       class="[&>article:first-child]:border-t-0"
     >
       {#each resume.portfolio as entry (entry.title)}
-        <article class="entry group py-8">
-          <a
-            href={entry.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            class="entry-title text-ink-soft group-hover:text-ink inline-flex items-center gap-2 text-[1.5rem] transition-colors duration-150 sm:text-[1.75rem]"
-          >
-            <svg
-              width="14"
-              height="14"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2.5"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              aria-hidden="true"
-              class="shrink-0 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-            >
-              <path d="M7 17 17 7" />
-              <path d="M8 7h9v9" />
-            </svg>
-            {entry.title}
-          </a>
+        <article class="entry py-8">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <h3 class="entry-title text-[1.5rem] sm:text-[1.75rem]">
+              {entry.title}
+            </h3>
+            {@render siteLink(entry.url)}
+          </div>
           <p class="text-ink-soft mt-4 text-[0.9375rem]">
             {entry.description}
           </p>

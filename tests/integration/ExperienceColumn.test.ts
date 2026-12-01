@@ -105,7 +105,7 @@ describe('ExperienceColumn', () => {
   it('hides the portfolio until its tab is chosen', () => {
     renderColumn();
     expect(
-      screen.queryByRole('link', { name: PORTFOLIO_ENTRIES[0].title })
+      screen.queryByRole('link', { name: PORTFOLIO_ENTRIES[0].url })
     ).not.toBeInTheDocument();
   });
 
@@ -115,8 +115,11 @@ describe('ExperienceColumn', () => {
 
     expect(portfolioTab()).toHaveAttribute('aria-selected', 'true');
     expect(experienceTab()).toHaveAttribute('aria-selected', 'false');
+    expect(
+      screen.getByRole('heading', { name: PORTFOLIO_ENTRIES[0].title })
+    ).toBeVisible();
     const link = screen.getByRole('link', {
-      name: PORTFOLIO_ENTRIES[0].title,
+      name: PORTFOLIO_ENTRIES[0].url,
     });
     expect(link).toHaveAttribute('href', PORTFOLIO_ENTRIES[0].url);
     expect(link).toHaveAttribute('target', '_blank');
@@ -142,14 +145,15 @@ describe('ExperienceColumn', () => {
     expect(screen.getByText(EXPERIENCE_ENTRIES[0].title)).not.toBeVisible();
   });
 
-  it('links each company name to its website', async () => {
+  it('spells out each company website as a link after its name', async () => {
     renderColumn();
     await fireEvent.click(entrepreneurshipTab());
 
     const panel = screen.getByRole('tabpanel', { name: 'Entrepreneurship' });
     for (const entry of ENTREPRENEURSHIP_ENTRIES) {
+      expect(within(panel).getByText(entry.company)).toBeVisible();
       const link = within(panel).getByRole('link', {
-        name: entry.company,
+        name: entry.url,
       });
       expect(link).toHaveAttribute('href', entry.url);
       expect(link).toHaveAttribute('target', '_blank');

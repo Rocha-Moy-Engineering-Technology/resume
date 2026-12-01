@@ -98,11 +98,15 @@ test.describe('Contractor Site', () => {
       resume.getByText(EXPERIENCE_ENTRIES[0].title, { exact: true })
     ).toBeHidden();
     for (const entry of PORTFOLIO_ENTRIES) {
+      await expect(
+        resume.getByRole('heading', { name: entry.title, exact: true })
+      ).toBeVisible();
       const portfolioLink = resume.getByRole('link', {
-        name: entry.title,
+        name: entry.url,
         exact: true,
       });
       await expect(portfolioLink).toBeVisible();
+      await expect(portfolioLink).toHaveAttribute('href', entry.url);
       await expect(portfolioLink).toHaveAttribute('target', '_blank');
     }
   });
@@ -122,7 +126,7 @@ test.describe('Contractor Site', () => {
         ).toBeVisible();
       }
       await expect(
-        panel.getByRole('link', { name: entry.company, exact: true })
+        panel.getByRole('link', { name: entry.url ?? '', exact: true })
       ).toHaveAttribute('href', entry.url ?? '');
     }
   });
@@ -135,7 +139,7 @@ test.describe('Contractor Site', () => {
     ).toHaveAttribute('aria-selected', 'true');
     await expect(
       resume.getByRole('link', {
-        name: PORTFOLIO_ENTRIES[0].title,
+        name: PORTFOLIO_ENTRIES[0].url,
         exact: true,
       })
     ).toBeVisible();

@@ -77,14 +77,14 @@ test('Switch languages and reopen the shared Portuguese URL', async ({
       ).toBeVisible();
     }
     await expect(
-      ventures.getByRole('link', { name: entry.company, exact: true })
+      ventures.getByRole('link', { name: entry.url ?? '', exact: true })
     ).toHaveAttribute('href', entry.url ?? '');
   }
   await captureEvidence(page, testInfo, 'Portuguese entrepreneurship');
   await page.getByRole('tab', { name: 'Portfólio', exact: true }).click();
   for (const entry of resume.portfolio) {
     await expect(
-      page.getByRole('link', { name: entry.title, exact: true })
+      page.getByRole('link', { name: entry.url, exact: true })
     ).toHaveAttribute('href', entry.url);
     await expect(
       page.getByText(entry.description, { exact: true })
