@@ -313,8 +313,8 @@ export const ENTREPRENEURSHIP_ENTRIES: readonly ExperienceEntry[] = [
     url: 'https://rmca.ai',
     dates: '2026',
     descriptions: [
-      'Founded and registered an AI and automation consulting firm in Brazil',
-      "Designed the firm's consulting method: an interview-based audit, a four-stage AI-maturity model, and growth-based pricing",
+      'Founded and registered an AI and automation consulting firm in Brazil, bringing AI transformation to businesses',
+      "Designed the firm's consulting method: an interview-based audit, a four-stage AI-maturity model, and growth-based pricing models",
       'Leading ongoing audits for accounting firms, turning interviews and evidence files into findings and transformation proposals',
     ],
     technologies: [
@@ -330,8 +330,8 @@ export const ENTREPRENEURSHIP_ENTRIES: readonly ExperienceEntry[] = [
     url: 'https://rmpc.ai',
     dates: '2026',
     descriptions: [
-      'Founded a buyer-side consortium advisory company in Brazil for property and vehicle purchases',
-      'Designed a no-inventory, multi-administrator business model covering property, vehicles, and machinery',
+      'Founded a buyer-side consortium and brokerage company in Brazil for property and vehicle purchases',
+      'Designed a no-inventory, multi-administrator business model covering property, vehicles, and machinery, spanning consortium, purchase, and asset coverage',
       'Currently working with four consortium administrators to become an accredited sales partner',
     ],
     technologies: [

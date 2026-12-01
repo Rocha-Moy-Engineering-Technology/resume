@@ -355,8 +355,8 @@ export const PORTUGUESE_CONTENT: Omit<ResumeContent, 'profile'> & {
       url: 'https://rmca.ai',
       dates: '2026',
       descriptions: [
-        'Fundei e registrei uma consultoria de IA e automação no Brasil, concluindo sua constituição, regime tributário e licenciamento municipal',
-        'Desenhei o método de consultoria da empresa: uma auditoria baseada em entrevistas, um modelo de maturidade em IA com quatro estágios e uma meta de capacidade para cada um, e uma precificação atrelada a uma parcela do crescimento projetado do cliente',
+        'Fundei e registrei uma consultoria de IA e automação no Brasil para levar a transformação com IA às empresas, concluindo sua constituição, regime tributário e licenciamento municipal',
+        'Desenhei o método de consultoria da empresa: uma auditoria baseada em entrevistas, um modelo de maturidade em IA com quatro estágios e uma meta de capacidade para cada um, e modelos de precificação atrelados a uma parcela do crescimento projetado do cliente',
         'Lidero auditorias em andamento em escritórios de contabilidade, transformando entrevistas e arquivos de evidências em constatações e propostas de transformação',
       ],
       technologies: [
@@ -374,8 +374,8 @@ export const PORTUGUESE_CONTENT: Omit<ResumeContent, 'profile'> & {
       url: 'https://rmpc.ai',
       dates: '2026',
       descriptions: [
-        'Fundei uma empresa de assessoria em consórcios do lado do comprador, voltada à compra de imóveis e veículos no Brasil',
-        'Desenhei um modelo de negócio sem estoque e com várias administradoras, cobrindo imóveis, terrenos, carros, caminhões, motos e máquinas, estruturado em sete atividades econômicas registradas',
+        'Fundei uma empresa de consórcios e corretagem do lado do comprador, voltada à compra de imóveis e veículos no Brasil',
+        'Desenhei um modelo de negócio sem estoque e com várias administradoras, cobrindo imóveis, terrenos, carros, caminhões, motos e máquinas, abrangendo consórcio, compra e proteção patrimonial, estruturado em sete atividades econômicas registradas',
         'Trabalho atualmente com quatro administradoras de consórcio para tornar a empresa uma parceira comercial credenciada',
       ],
       technologies: [
