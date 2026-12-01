@@ -382,7 +382,7 @@ export const PORTUGUESE_CONTENT: Omit<ResumeContent, 'profile'> & {
         'Corretagem de Consórcios',
         'Representação do Comprador',
         'Licenciamento Regulatório',
-        'Due Diligence de Parceiros',
+        'Parcerias',
         'Agentes de IA',
         'Grandes Modelos de Linguagem (LLMs)',
         'APIs de Dados Abertos',

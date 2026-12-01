@@ -338,7 +338,7 @@ export const ENTREPRENEURSHIP_ENTRIES: readonly ExperienceEntry[] = [
       'Consortium Brokerage',
       'Buyer Representation',
       'Regulatory Licensing',
-      'Partner Due Diligence',
+      'Partnerships',
       'AI Agents',
       'LLMs',
     ],
