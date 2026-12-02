@@ -1,5 +1,14 @@
 import type { ModalPort } from '../../types/ports/modal';
 
+function nextFocusIndex(
+  current: number,
+  count: number,
+  reverse: boolean
+): number {
+  if (current === -1) return reverse ? count - 1 : 0;
+  return (current + (reverse ? -1 : 1) + count) % count;
+}
+
 function cycleFocus(dialog: HTMLDialogElement, event: KeyboardEvent): void {
   if (event.key !== 'Tab') return;
   const controls = [
@@ -7,9 +16,9 @@ function cycleFocus(dialog: HTMLDialogElement, event: KeyboardEvent): void {
       'button:not(:disabled), input:not(:disabled), textarea:not(:disabled), a[href], [tabindex="0"]'
     ),
   ];
+  if (controls.length === 0) return;
   const index = controls.indexOf(document.activeElement as HTMLElement);
-  const next =
-    (index + (event.shiftKey ? -1 : 1) + controls.length) % controls.length;
+  const next = nextFocusIndex(index, controls.length, event.shiftKey);
   event.preventDefault();
   controls[next]?.focus();
 }

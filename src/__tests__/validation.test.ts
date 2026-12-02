@@ -24,6 +24,10 @@ describe('validateEmail', () => {
   it.each([
     'user@example.',
     'user@.com',
+    'user@.example.com',
+    'user@example..com',
+    'user@a..b.com',
+    'user@a.b.',
     'user@example..',
     '@',
     'user@@example.com',

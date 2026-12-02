@@ -50,19 +50,18 @@ export default defineConfig({
     coverage: {
       include: ['src/logic/**/*.ts', 'src/state/*.ts'],
       thresholds: {
+        perFile: true,
         'src/logic/**': {
           statements: 100,
           branches: 100,
           functions: 100,
           lines: 100,
-          perFile: true,
         },
         'src/state/*.ts': {
           statements: 100,
           branches: 100,
           functions: 100,
           lines: 100,
-          perFile: true,
         },
       },
       // Ports, adapters and static assets are covered by integration and

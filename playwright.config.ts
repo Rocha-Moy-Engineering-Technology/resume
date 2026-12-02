@@ -1,6 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
 import { execFileSync } from 'node:child_process';
-import { randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -27,14 +26,8 @@ if (!Number.isInteger(port) || port < 5200 || port > 6199) {
   throw new Error('The site test port must be in the agent free-listen range');
 }
 process.env.CONTRACTOR_SITE_TEST_PORT = String(port);
-process.env.CONTRACTOR_SITE_E2E_RUN ??= randomUUID();
-process.env.CONTRACTOR_SITE_E2E_ROOT = join(
-  agentRoot,
-  'tmp',
-  'contractor-site-headless',
-  process.env.CONTRACTOR_SITE_E2E_RUN
-);
-const outputRoot = process.env.CONTRACTOR_SITE_E2E_ROOT;
+const outputRoot = join(agentRoot, 'tmp', 'contractor-site-headless', 'latest');
+process.env.CONTRACTOR_SITE_E2E_ROOT = outputRoot;
 const baseURL = `http://127.0.0.1:${port}`;
 const browserOptions = {
   ...devices['Desktop Chrome'],
@@ -50,6 +43,7 @@ const browserOptions = {
 export default defineConfig({
   testDir: './tests',
   testMatch: '**/*.spec.ts',
+  globalSetup: './tests/evidence-setup.ts',
   globalTeardown: './tests/evidence-teardown.ts',
   outputDir: join(outputRoot, 'results'),
   fullyParallel: true,
@@ -64,6 +58,7 @@ export default defineConfig({
     baseURL,
     headless: true,
     trace: 'on-first-retry',
+    video: 'on',
   },
   projects: [
     {

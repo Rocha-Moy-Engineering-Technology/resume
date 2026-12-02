@@ -1,13 +1,15 @@
 /**
  * Index of the tab a key press moves to in a horizontal tab list, following
  * the WAI-ARIA tabs pattern: the arrows wrap around, Home and End jump to the
- * ends. Returns null for any other key so the caller leaves the event alone.
+ * ends. Returns null when the list has no tabs or for any other key so the
+ * caller leaves the event alone.
  */
 export function nextTabIndex(
   current: number,
   key: string,
   count: number
 ): number | null {
+  if (count <= 0) return null;
   switch (key) {
     case 'ArrowRight':
       return (current + 1) % count;

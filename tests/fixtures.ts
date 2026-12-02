@@ -23,6 +23,7 @@ export const test = base.extend<{ evidence: void }>({
     async ({ page }, use, testInfo) => {
       await use();
       await captureEvidence(page, testInfo, 'Final state');
+      await registerVideoEvidence(page, testInfo);
     },
     { auto: true },
   ],
@@ -52,6 +53,30 @@ export async function captureEvidence(
       title: [...testInfo.titlePath.slice(1), label].join(' / '),
       status: testInfo.status ?? 'captured',
       image: `${key}.png`,
+    })
+  );
+}
+
+async function registerVideoEvidence(
+  page: Page,
+  testInfo: TestInfo
+): Promise<void> {
+  if (!page.video()) return;
+  const outputRoot = process.env.CONTRACTOR_SITE_E2E_ROOT;
+  if (!outputRoot) throw new Error('Site evidence output directory missing');
+  const key = createHash('sha256')
+    .update(testInfo.titlePath.join(' / '))
+    .digest('hex')
+    .slice(0, 16);
+  const directory = join(outputRoot, 'videos');
+  await mkdir(directory, { recursive: true });
+  await writeFile(
+    join(directory, `${key}.json`),
+    JSON.stringify({
+      title: testInfo.titlePath.slice(1).join(' / '),
+      status: testInfo.status ?? 'captured',
+      sourcePath: testInfo.outputPath('video.webm'),
+      video: `${key}.webm`,
     })
   );
 }

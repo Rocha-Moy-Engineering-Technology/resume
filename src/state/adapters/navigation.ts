@@ -8,7 +8,11 @@ export function createBrowserNavigationPort(): NavigationPort {
     readHash: () => window.location.hash,
     watchHash(listener) {
       window.addEventListener('hashchange', listener);
-      return () => window.removeEventListener('hashchange', listener);
+      window.addEventListener('popstate', listener);
+      return () => {
+        window.removeEventListener('hashchange', listener);
+        window.removeEventListener('popstate', listener);
+      };
     },
     replaceHash(tab) {
       history.replaceState(history.state, '', `#${tab}`);

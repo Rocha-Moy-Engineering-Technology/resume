@@ -20,6 +20,17 @@ describe('nextTabIndex', () => {
   it('ignores every other key', () => {
     expect(nextTabIndex(0, 'Enter', 2)).toBeNull();
     expect(nextTabIndex(0, 'ArrowDown', 2)).toBeNull();
+    expect(nextTabIndex(0, 'Tab', 2)).toBeNull();
+  });
+
+  it.each([0, -1, -5])('returns null when tab count is %d', (count) => {
+    expect(nextTabIndex(0, 'ArrowRight', count)).toBeNull();
+    expect(nextTabIndex(0, 'ArrowLeft', count)).toBeNull();
+    expect(nextTabIndex(0, 'Home', count)).toBeNull();
+    expect(nextTabIndex(0, 'End', count)).toBeNull();
+    expect(nextTabIndex(0, 'Enter', count)).toBeNull();
+    expect(nextTabIndex(0, 'ArrowDown', count)).toBeNull();
+    expect(nextTabIndex(0, 'Tab', count)).toBeNull();
   });
 });
 
