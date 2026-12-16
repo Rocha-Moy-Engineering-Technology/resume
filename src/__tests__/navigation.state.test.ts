@@ -4,13 +4,13 @@ import { ResumeTab } from '../types/navigation';
 import { createFakeNavigationPort } from './fakes/navigation';
 
 describe('resume navigation state', () => {
-  it('starts on experience and ignores unknown hashes and keys', () => {
+  it('starts on entrepreneurship and ignores unknown hashes and keys', () => {
     const port = createFakeNavigationPort('#unrelated');
     const controller = createNavigationController(port);
-    expect(controller.activeTab).toBe(ResumeTab.Experience);
+    expect(controller.activeTab).toBe(ResumeTab.Entrepreneurship);
     expect(controller.key('Enter', 0)).toBe(false);
     expect(port.focusedTabs).toEqual([]);
-    controller.select(ResumeTab.Experience);
+    controller.select(ResumeTab.Entrepreneurship);
     expect(port.replacedHashes).toEqual([]);
     expect(port.reveals).toBe(0);
     controller.destroy();
@@ -43,14 +43,14 @@ describe('resume navigation state', () => {
     const port = createFakeNavigationPort();
     const controller = createNavigationController(port);
     expect(controller.key('ArrowRight', 0)).toBe(true);
-    expect(controller.activeTab).toBe(ResumeTab.Entrepreneurship);
-    expect(controller.key('ArrowRight', 1)).toBe(true);
     expect(controller.activeTab).toBe(ResumeTab.Portfolio);
+    expect(controller.key('ArrowRight', 1)).toBe(true);
+    expect(controller.activeTab).toBe(ResumeTab.Experience);
     expect(controller.key('End', 2)).toBe(true);
     expect(port.focusedTabs).toEqual([1, 2, 2]);
     expect(port.replacedHashes).toEqual([
-      ResumeTab.Entrepreneurship,
       ResumeTab.Portfolio,
+      ResumeTab.Experience,
     ]);
   });
 });

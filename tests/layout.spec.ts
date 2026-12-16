@@ -64,11 +64,8 @@ test.describe('Responsive layout and resume controls', () => {
       name: 'Entrepreneurship',
     });
     const portfolio = page.getByRole('tab', { name: 'Portfolio' });
-    await experience.focus();
-    await page.keyboard.press('ArrowRight');
-    await expect(entrepreneurship).toBeFocused();
+    await entrepreneurship.focus();
     await expect(entrepreneurship).toHaveAttribute('aria-selected', 'true');
-    await expect(page).toHaveURL(/#entrepreneurship$/);
     await page.keyboard.press('ArrowRight');
     await expect(portfolio).toBeFocused();
     await expect(portfolio).toHaveAttribute('aria-selected', 'true');
@@ -76,10 +73,14 @@ test.describe('Responsive layout and resume controls', () => {
     await captureEvidence(page, testInfo, 'Portfolio selected by keyboard');
     await page.keyboard.press('ArrowRight');
     await expect(experience).toBeFocused();
+    await expect(page).toHaveURL(/#experience$/);
+    await page.keyboard.press('ArrowRight');
+    await expect(entrepreneurship).toBeFocused();
+    await expect(page).toHaveURL(/#entrepreneurship$/);
     await page.keyboard.press('End');
-    await expect(portfolio).toBeFocused();
-    await page.keyboard.press('Home');
     await expect(experience).toBeFocused();
+    await page.keyboard.press('Home');
+    await expect(entrepreneurship).toBeFocused();
     await page.evaluate(() => {
       window.location.hash = '#portfolio';
     });
@@ -106,7 +107,7 @@ test.describe('Responsive layout and resume controls', () => {
     page,
   }, testInfo) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.goto('/');
+    await page.goto('/#experience');
     await page
       .getByRole('tabpanel', { name: 'Experience' })
       .locator('article')

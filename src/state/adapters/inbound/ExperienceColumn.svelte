@@ -35,29 +35,39 @@
   copied, led by the outward arrow. Long addresses wrap instead of widening
   the page.
 -->
-{#snippet siteLink(url: string)}
+{#snippet siteLink(url: string, downloadLabel?: string)}
   <a
     href={url}
     target="_blank"
     rel="noopener noreferrer"
-    class="group/site text-ink-soft hover:text-ink inline-flex max-w-full items-center gap-1.5 [font-family:var(--font-body)] text-[0.875rem] tracking-normal normal-case underline underline-offset-4 transition-colors duration-150"
+    class="group/site text-ink-soft hover:text-ink inline-flex max-w-full flex-wrap items-center gap-x-2 gap-y-1 [font-family:var(--font-body)] text-[0.875rem] tracking-normal normal-case transition-colors duration-150"
   >
-    <svg
-      width="11"
-      height="11"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2.5"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-      aria-hidden="true"
-      class="shrink-0 transition-transform duration-200 group-hover/site:translate-x-0.5 group-hover/site:-translate-y-0.5"
+    {#if downloadLabel}
+      <strong
+        class="text-ink text-base underline-offset-4 group-hover/site:underline"
+        >{downloadLabel}</strong
+      >
+    {/if}
+    <span
+      class="inline-flex max-w-full items-center gap-1.5 underline underline-offset-4"
     >
-      <path d="M7 17 17 7" />
-      <path d="M8 7h9v9" />
-    </svg>
-    <span class="min-w-0 break-all">{url}</span>
+      <svg
+        width="11"
+        height="11"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+        class="shrink-0 transition-transform duration-200 group-hover/site:translate-x-0.5 group-hover/site:-translate-y-0.5"
+      >
+        <path d="M7 17 17 7" />
+        <path d="M8 7h9v9" />
+      </svg>
+      <span class="min-w-0 break-all">{url}</span>
+    </span>
   </a>
 {/snippet}
 
@@ -167,11 +177,11 @@
     >
       {#each resume.portfolio as entry (entry.title)}
         <article class="entry py-8">
-          <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div class="flex flex-col items-start gap-2">
             <h3 class="entry-title text-[1.5rem] sm:text-[1.75rem]">
               {entry.title}
             </h3>
-            {@render siteLink(entry.url)}
+            {@render siteLink(entry.url, entry.downloadLabel)}
           </div>
           <p class="text-ink-soft mt-4 text-[0.9375rem]">
             {entry.description}

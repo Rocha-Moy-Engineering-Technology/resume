@@ -394,8 +394,23 @@ export const PORTUGUESE_CONTENT: Omit<ResumeContent, 'profile'> & {
     {
       title: 'Cecilia (beta aberto)',
       url: 'https://mariacecilia.app',
+      downloadLabel: 'Baixe e teste no Android',
       description:
-        'Construí o Cecilia, um aplicativo que ajuda mulheres que estão tentando engravidar ou planejando a família a entender sua fertilidade dia a dia, com métodos naturais de percepção da fertilidade. As mulheres registram o ciclo e os sinais do corpo; o Cecilia mostra se o dia de hoje é provavelmente fértil, prevê os próximos dias e confirma a ovulação somente quando vários sinais concordam. Em beta aberto no iPhone, no Android e na web, em inglês, espanhol e português do Brasil.',
+        'Construí o Cecilia, um aplicativo que ajuda mulheres que estão tentando engravidar ou planejando a família a entender sua fertilidade dia a dia, com métodos naturais de percepção da fertilidade. As mulheres registram o ciclo e os sinais do corpo; o Cecilia mostra se o dia de hoje é provavelmente fértil, prevê os próximos dias e confirma a ovulação somente quando vários sinais concordam. A versão beta aberta está disponível no Android e na web em inglês, espanhol e português do Brasil.',
+    },
+    {
+      title: 'VoiceDrobe (beta aberto)',
+      url: 'https://voicedrobe.pages.dev/pt/',
+      downloadLabel: 'Baixe e teste no Mac',
+      description:
+        'Desenvolvi o VoiceDrobe, um aplicativo para Mac que permite gravar notas de voz e ditar textos. Os usuários podem gravar sem internet, organizar as notas com pastas e etiquetas e usar um atalho de teclado para ditar diretamente no aplicativo em que estão trabalhando.',
+    },
+    {
+      title: 'Voice Freedom (beta para uso não comercial)',
+      url: 'https://voicefreedom.pages.dev/pt/',
+      downloadLabel: 'Baixe e teste no Mac',
+      description:
+        'Desenvolvi o Voice Freedom, um aplicativo para Mac que lê em voz alta PDFs, outros documentos e textos colados no aplicativo. Os usuários podem escolher a voz, ajustar a velocidade da leitura e acompanhar cada frase em destaque na tela.',
     },
   ],
   title:

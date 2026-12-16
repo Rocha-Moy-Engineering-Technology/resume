@@ -14,6 +14,7 @@ export interface ExperienceEntry {
 export interface PortfolioEntry {
   readonly title: string;
   readonly url: string;
+  readonly downloadLabel: string;
   readonly description: string;
 }
 
@@ -350,8 +351,23 @@ export const PORTFOLIO_ENTRIES: readonly PortfolioEntry[] = [
   {
     title: 'Cecilia (open beta)',
     url: 'https://mariacecilia.app',
+    downloadLabel: 'Download and test on Android',
     description:
-      'Built Cecilia, an app that helps women trying to conceive or planning their family understand their fertility day by day, using natural fertility-awareness methods. Women log their cycle and body signs; Cecilia shows whether today is likely fertile, predicts upcoming days, and confirms ovulation only when several signs agree. In open beta on iPhone, Android, and the web, in English, Spanish, and Brazilian Portuguese.',
+      'Built Cecilia, an app that helps women trying to conceive or planning their family understand their fertility day by day, using natural fertility-awareness methods. Women log their cycle and body signs; Cecilia shows whether today is likely fertile, predicts upcoming days, and confirms ovulation only when several signs agree. The open beta is available on Android and the web in English, Spanish, and Brazilian Portuguese.',
+  },
+  {
+    title: 'VoiceDrobe (open beta)',
+    url: 'https://voicedrobe.pages.dev/en/',
+    downloadLabel: 'Download and test on Mac',
+    description:
+      'Built VoiceDrobe, a Mac app for recording voice memos and dictating text. Users can record offline, organize memos with folders and tags, and use a keyboard shortcut to dictate directly into the app they’re working in.',
+  },
+  {
+    title: 'Voice Freedom (noncommercial beta)',
+    url: 'https://voicefreedom.pages.dev/en/',
+    downloadLabel: 'Download and test on Mac',
+    description:
+      'Built Voice Freedom, a Mac app that reads PDFs, other documents, and pasted text aloud. Listeners can choose a voice, adjust the reading speed, and follow along as the app highlights each sentence.',
   },
 ] as const;
 

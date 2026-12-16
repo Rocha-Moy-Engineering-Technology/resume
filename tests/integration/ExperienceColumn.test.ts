@@ -105,7 +105,9 @@ describe('ExperienceColumn', () => {
   it('hides the portfolio until its tab is chosen', () => {
     renderColumn();
     expect(
-      screen.queryByRole('link', { name: PORTFOLIO_ENTRIES[0].url })
+      screen.queryByRole('link', {
+        name: `${PORTFOLIO_ENTRIES[0].downloadLabel} ${PORTFOLIO_ENTRIES[0].url}`,
+      })
     ).not.toBeInTheDocument();
   });
 
@@ -118,11 +120,14 @@ describe('ExperienceColumn', () => {
     expect(
       screen.getByRole('heading', { name: PORTFOLIO_ENTRIES[0].title })
     ).toBeVisible();
-    const link = screen.getByRole('link', {
-      name: PORTFOLIO_ENTRIES[0].url,
-    });
-    expect(link).toHaveAttribute('href', PORTFOLIO_ENTRIES[0].url);
-    expect(link).toHaveAttribute('target', '_blank');
+    for (const entry of PORTFOLIO_ENTRIES) {
+      const link = screen.getByRole('link', {
+        name: `${entry.downloadLabel} ${entry.url}`,
+      });
+      expect(link).toHaveAttribute('href', entry.url);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
     expect(screen.getByText(EXPERIENCE_ENTRIES[0].title)).not.toBeVisible();
   });
 

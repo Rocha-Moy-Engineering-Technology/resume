@@ -74,6 +74,8 @@ test.describe('Contractor Site', () => {
   test('resume section has experience entries', async ({ page }) => {
     const resume = page.locator('#resume');
     await expect(resume).toBeVisible();
+    await resume.getByRole('tab', { name: 'Experience' }).click();
+    await expect(page).toHaveURL(/#experience$/);
     for (const entry of EXPERIENCE_ENTRIES) {
       await expect(
         resume.getByText(entry.title, { exact: true })
@@ -81,14 +83,15 @@ test.describe('Contractor Site', () => {
     }
   });
 
-  test('experience tab is selected on load', async ({ page }) => {
+  test('entrepreneurship is first and selected on load', async ({ page }) => {
     const tabs = page.locator('#resume').getByRole('tab');
     await expect(tabs).toHaveText([
-      'Experience',
       'Entrepreneurship',
       'Portfolio',
+      'Experience',
     ]);
     await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+    await expect(page.getByRole('tabpanel', { name: 'Entrepreneurship' })).toBeVisible();
   });
 
   test('resume section has portfolio entry', async ({ page }) => {
@@ -102,10 +105,16 @@ test.describe('Contractor Site', () => {
         resume.getByRole('heading', { name: entry.title, exact: true })
       ).toBeVisible();
       const portfolioLink = resume.getByRole('link', {
-        name: entry.url,
+        name: `${entry.downloadLabel} ${entry.url}`,
         exact: true,
       });
       await expect(portfolioLink).toBeVisible();
+      await expect(
+        portfolioLink.getByText(entry.downloadLabel, { exact: true })
+      ).toBeVisible();
+      await expect(
+        portfolioLink.getByText(entry.url, { exact: true })
+      ).toBeVisible();
       await expect(portfolioLink).toHaveAttribute('href', entry.url);
       await expect(portfolioLink).toHaveAttribute('target', '_blank');
     }
@@ -113,6 +122,7 @@ test.describe('Contractor Site', () => {
 
   test('resume section has the entrepreneurship entries', async ({ page }) => {
     const resume = page.locator('#resume');
+    await resume.getByRole('tab', { name: 'Experience' }).click();
     await resume.getByRole('tab', { name: 'Entrepreneurship' }).click();
     await expect(page).toHaveURL(/#entrepreneurship$/);
     const panel = resume.getByRole('tabpanel', { name: 'Entrepreneurship' });
@@ -139,7 +149,7 @@ test.describe('Contractor Site', () => {
     ).toHaveAttribute('aria-selected', 'true');
     await expect(
       resume.getByRole('link', {
-        name: PORTFOLIO_ENTRIES[0].url,
+        name: `${PORTFOLIO_ENTRIES[0].downloadLabel} ${PORTFOLIO_ENTRIES[0].url}`,
         exact: true,
       })
     ).toBeVisible();

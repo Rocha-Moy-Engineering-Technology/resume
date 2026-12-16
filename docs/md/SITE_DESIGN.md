@@ -28,7 +28,7 @@ is this site's own and has no counterpart on the blog.
 ## Features
 
 - Professional experience timeline with role descriptions and technology tags
-- Portfolio section highlighting key projects
+- Downloadable beta apps with a bold invitation to test on the supported platform. The invitation and full website address form one link below each app title.
 - Education history
 - English and Brazilian Portuguese versions with shareable language URLs, translated controls and contact messages, and matching downloadable Portable Document Format (PDF) resumes
 - Contact form powered by [Web3Forms](https://web3forms.com/)

@@ -47,6 +47,11 @@ test('Switch languages and reopen the shared Portuguese URL', async ({
   for (const entry of resume.education) {
     await expect(page.getByText(entry.degree, { exact: true })).toBeVisible();
   }
+  const tabs = page.locator('#resume').getByRole('tab');
+  await expect(tabs).toHaveText(['Empreendedorismo', 'Portfólio', 'Experiência']);
+  await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
+  await page.getByRole('tab', { name: 'Experiência', exact: true }).click();
+  await expect(page).toHaveURL('/?lang=pt-BR#experience');
   const panel = page.getByRole('tabpanel', {
     name: 'Experiência',
     exact: true,
@@ -83,9 +88,15 @@ test('Switch languages and reopen the shared Portuguese URL', async ({
   await captureEvidence(page, testInfo, 'Portuguese entrepreneurship');
   await page.getByRole('tab', { name: 'Portfólio', exact: true }).click();
   for (const entry of resume.portfolio) {
+    const link = page.getByRole('link', {
+      name: `${entry.downloadLabel} ${entry.url}`,
+      exact: true,
+    });
+    await expect(link).toHaveAttribute('href', entry.url);
     await expect(
-      page.getByRole('link', { name: entry.url, exact: true })
-    ).toHaveAttribute('href', entry.url);
+      link.getByText(entry.downloadLabel, { exact: true })
+    ).toBeVisible();
+    await expect(link.getByText(entry.url, { exact: true })).toBeVisible();
     await expect(
       page.getByText(entry.description, { exact: true })
     ).toBeVisible();
@@ -102,8 +113,8 @@ test('Switch languages and reopen the shared Portuguese URL', async ({
     `${RESUMES.en.profile.name} - ${RESUMES.en.profile.title}`
   );
   await expect(
-    page.getByRole('tab', { name: 'Experience', exact: true })
-  ).toBeVisible();
+    page.getByRole('tab', { name: 'Entrepreneurship', exact: true })
+  ).toHaveAttribute('aria-selected', 'true');
 });
 
 test('unsupported language falls back to English', async ({ page }) => {
@@ -229,6 +240,7 @@ for (const width of [320, 375, 640, 768, 1024, 1280, 1440, 1536, 1920]) {
       ).toBeInViewport();
       await captureEvidence(page, testInfo, `Portuguese ${theme} ${width}`);
       if (width >= 1024) {
+        await page.getByRole('tab', { name: 'Experiência', exact: true }).click();
         await page
           .getByRole('tabpanel', { name: 'Experiência', exact: true })
           .locator('article')
@@ -242,7 +254,7 @@ for (const width of [320, 375, 640, 768, 1024, 1280, 1440, 1536, 1920]) {
           navBounds!.y + navBounds!.height
         );
         await page
-          .getByRole('tab', { name: 'Experiência', exact: true })
+          .getByRole('tab', { name: 'Empreendedorismo', exact: true })
           .click();
         await page.evaluate(() =>
           window.scrollTo({ top: 0, behavior: 'instant' })
