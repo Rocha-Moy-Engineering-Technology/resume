@@ -363,11 +363,11 @@ export const PORTFOLIO_ENTRIES: readonly PortfolioEntry[] = [
       "Built VoiceDrobe, a Mac app for recording voice memos and dictating text. Users can record offline, organize memos with folders and tags, and use a keyboard shortcut to dictate directly into the app they're working in using local speech models on their Mac.",
   },
   {
-    title: 'Voice Freedom (noncommercial beta)',
+    title: 'VoiceFreedom (noncommercial beta)',
     url: 'https://voicefreedom.pages.dev/en/',
     downloadLabel: 'Download and test on Mac',
     description:
-      'Built Voice Freedom, a Mac app that reads PDFs, other documents, and pasted text aloud while keeping documents and generated audio in a local library on the Mac. Listeners can choose a voice, adjust the reading speed, follow along as the app highlights each sentence, and pick up where they left off.',
+      'Built VoiceFreedom, a Mac app that reads PDFs, other documents, and pasted text aloud while keeping documents and generated audio in a local library on the Mac. Listeners can choose a voice, adjust the reading speed, follow along as the app highlights each sentence, and pick up where they left off.',
   },
 ] as const;
 

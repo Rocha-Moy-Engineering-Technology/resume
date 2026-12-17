@@ -406,11 +406,11 @@ export const PORTUGUESE_CONTENT: Omit<ResumeContent, 'profile'> & {
         'Desenvolvi o VoiceDrobe, um aplicativo para Mac que permite gravar notas de voz e ditar textos. Os usuários podem gravar sem internet, organizar as notas com pastas e etiquetas e usar um atalho de teclado para ditar diretamente no aplicativo em que estão trabalhando, com modelos locais de fala no próprio Mac.',
     },
     {
-      title: 'Voice Freedom (beta para uso não comercial)',
+      title: 'VoiceFreedom (beta para uso não comercial)',
       url: 'https://voicefreedom.pages.dev/pt/',
       downloadLabel: 'Baixe e teste no Mac',
       description:
-        'Desenvolvi o Voice Freedom, um aplicativo para Mac que lê em voz alta PDFs, outros documentos e textos colados no aplicativo, mantendo os documentos e os áudios gerados em uma biblioteca local no Mac. Os usuários podem escolher a voz, ajustar a velocidade da leitura, acompanhar cada frase em destaque na tela e retomar a leitura de onde pararam.',
+        'Desenvolvi o VoiceFreedom, um aplicativo para Mac que lê em voz alta PDFs, outros documentos e textos colados no aplicativo, mantendo os documentos e os áudios gerados em uma biblioteca local no Mac. Os usuários podem escolher a voz, ajustar a velocidade da leitura, acompanhar cada frase em destaque na tela e retomar a leitura de onde pararam.',
     },
   ],
   title:
