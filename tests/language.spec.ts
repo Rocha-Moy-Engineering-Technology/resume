@@ -48,7 +48,11 @@ test('Switch languages and reopen the shared Portuguese URL', async ({
     await expect(page.getByText(entry.degree, { exact: true })).toBeVisible();
   }
   const tabs = page.locator('#resume').getByRole('tab');
-  await expect(tabs).toHaveText(['Empreendedorismo', 'Portfólio', 'Experiência']);
+  await expect(tabs).toHaveText([
+    'Empreendedorismo',
+    'Portfólio',
+    'Experiência',
+  ]);
   await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
   await page.getByRole('tab', { name: 'Experiência', exact: true }).click();
   await expect(page).toHaveURL('/?lang=pt-BR#experience');
@@ -240,7 +244,9 @@ for (const width of [320, 375, 640, 768, 1024, 1280, 1440, 1536, 1920]) {
       ).toBeInViewport();
       await captureEvidence(page, testInfo, `Portuguese ${theme} ${width}`);
       if (width >= 1024) {
-        await page.getByRole('tab', { name: 'Experiência', exact: true }).click();
+        await page
+          .getByRole('tab', { name: 'Experiência', exact: true })
+          .click();
         await page
           .getByRole('tabpanel', { name: 'Experiência', exact: true })
           .locator('article')

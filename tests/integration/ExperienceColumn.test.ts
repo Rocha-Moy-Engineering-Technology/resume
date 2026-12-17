@@ -35,25 +35,27 @@ describe('ExperienceColumn', () => {
     expect(container.querySelector('#resume')).toBeInTheDocument();
   });
 
-  it('renders Experience, Entrepreneurship, then Portfolio as tabs', () => {
+  it('renders Entrepreneurship, Portfolio, then Experience as tabs', () => {
     renderColumn();
     const tabs = screen.getAllByRole('tab');
     expect(tabs.map((tab) => tab.textContent?.trim())).toEqual([
-      'Experience',
       'Entrepreneurship',
       'Portfolio',
+      'Experience',
     ]);
     expect(screen.getByRole('tablist')).toContainElement(tabs[0]);
   });
 
-  it('selects the Experience tab by default', () => {
+  it('selects the Entrepreneurship tab by default', () => {
     renderColumn();
-    expect(experienceTab()).toHaveAttribute('aria-selected', 'true');
-    expect(experienceTab()).toHaveAttribute('tabindex', '0');
+    expect(entrepreneurshipTab()).toHaveAttribute('aria-selected', 'true');
+    expect(entrepreneurshipTab()).toHaveAttribute('tabindex', '0');
     expect(portfolioTab()).toHaveAttribute('aria-selected', 'false');
     expect(portfolioTab()).toHaveAttribute('tabindex', '-1');
+    expect(experienceTab()).toHaveAttribute('aria-selected', 'false');
+    expect(experienceTab()).toHaveAttribute('tabindex', '-1');
     expect(
-      screen.getByRole('tabpanel', { name: 'Experience' })
+      screen.getByRole('tabpanel', { name: 'Entrepreneurship' })
     ).toBeInTheDocument();
     expect(
       screen.queryByRole('tabpanel', { name: 'Portfolio' })
@@ -71,30 +73,34 @@ describe('ExperienceColumn', () => {
     }
   });
 
-  it('renders all experience entry titles', () => {
+  it('renders all experience entry titles', async () => {
     renderColumn();
+    await fireEvent.click(experienceTab());
     for (const entry of EXPERIENCE_ENTRIES) {
       expect(screen.getByText(entry.title)).toBeVisible();
     }
   });
 
-  it('renders experience companies', () => {
+  it('renders experience companies', async () => {
     renderColumn();
+    await fireEvent.click(experienceTab());
     for (const entry of EXPERIENCE_ENTRIES) {
       expect(screen.getAllByText(entry.company).length).toBeGreaterThan(0);
     }
   });
 
-  it('renders experience date ranges', () => {
+  it('renders experience date ranges', async () => {
     renderColumn();
+    await fireEvent.click(experienceTab());
     const uniqueDates = [...new Set(EXPERIENCE_ENTRIES.map((e) => e.dates))];
     for (const dates of uniqueDates) {
       expect(screen.getAllByText(dates).length).toBeGreaterThan(0);
     }
   });
 
-  it('renders the technology tags of every entry', () => {
+  it('renders the technology tags of every entry', async () => {
     renderColumn();
+    await fireEvent.click(experienceTab());
     for (const entry of EXPERIENCE_ENTRIES) {
       for (const technology of entry.technologies) {
         expect(screen.getAllByText(technology).length).toBeGreaterThan(0);
@@ -111,12 +117,12 @@ describe('ExperienceColumn', () => {
     ).not.toBeInTheDocument();
   });
 
-  it('shows the portfolio and hides experience on clicking Portfolio', async () => {
+  it('shows the portfolio and hides entrepreneurship on clicking Portfolio', async () => {
     renderColumn();
     await fireEvent.click(portfolioTab());
 
     expect(portfolioTab()).toHaveAttribute('aria-selected', 'true');
-    expect(experienceTab()).toHaveAttribute('aria-selected', 'false');
+    expect(entrepreneurshipTab()).toHaveAttribute('aria-selected', 'false');
     expect(
       screen.getByRole('heading', { name: PORTFOLIO_ENTRIES[0].title })
     ).toBeVisible();
@@ -128,11 +134,14 @@ describe('ExperienceColumn', () => {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     }
-    expect(screen.getByText(EXPERIENCE_ENTRIES[0].title)).not.toBeVisible();
+    expect(
+      screen.getByText(ENTREPRENEURSHIP_ENTRIES[0].company)
+    ).not.toBeVisible();
   });
 
-  it('shows each company on clicking Entrepreneurship', async () => {
+  it('shows each company on the default Entrepreneurship tab and after returning to it', async () => {
     renderColumn();
+    await fireEvent.click(experienceTab());
     await fireEvent.click(entrepreneurshipTab());
 
     expect(entrepreneurshipTab()).toHaveAttribute('aria-selected', 'true');
@@ -150,9 +159,8 @@ describe('ExperienceColumn', () => {
     expect(screen.getByText(EXPERIENCE_ENTRIES[0].title)).not.toBeVisible();
   });
 
-  it('spells out each company website as a link after its name', async () => {
+  it('spells out each company website as a link after its name', () => {
     renderColumn();
-    await fireEvent.click(entrepreneurshipTab());
 
     const panel = screen.getByRole('tabpanel', { name: 'Entrepreneurship' });
     for (const entry of ENTREPRENEURSHIP_ENTRIES) {
@@ -166,8 +174,9 @@ describe('ExperienceColumn', () => {
     }
   });
 
-  it('shows no website link for an experience role', () => {
+  it('shows no website link for an experience role', async () => {
     renderColumn();
+    await fireEvent.click(experienceTab());
     const panel = screen.getByRole('tabpanel', { name: 'Experience' });
     expect(within(panel).queryAllByRole('link')).toHaveLength(0);
   });
@@ -183,10 +192,6 @@ describe('ExperienceColumn', () => {
 
   it('moves selection and focus with the arrow keys', async () => {
     renderColumn();
-    await fireEvent.keyDown(experienceTab(), { key: 'ArrowRight' });
-    expect(entrepreneurshipTab()).toHaveAttribute('aria-selected', 'true');
-    expect(entrepreneurshipTab()).toHaveFocus();
-
     await fireEvent.keyDown(entrepreneurshipTab(), { key: 'ArrowRight' });
     expect(portfolioTab()).toHaveAttribute('aria-selected', 'true');
     expect(portfolioTab()).toHaveFocus();
@@ -194,6 +199,10 @@ describe('ExperienceColumn', () => {
     await fireEvent.keyDown(portfolioTab(), { key: 'ArrowRight' });
     expect(experienceTab()).toHaveAttribute('aria-selected', 'true');
     expect(experienceTab()).toHaveFocus();
+
+    await fireEvent.keyDown(experienceTab(), { key: 'ArrowRight' });
+    expect(entrepreneurshipTab()).toHaveAttribute('aria-selected', 'true');
+    expect(entrepreneurshipTab()).toHaveFocus();
   });
 
   it('opens the tab named in the URL fragment', () => {
@@ -203,7 +212,7 @@ describe('ExperienceColumn', () => {
 
   it('ignores a fragment that names no tab', () => {
     renderColumn('#contact');
-    expect(experienceTab()).toHaveAttribute('aria-selected', 'true');
+    expect(entrepreneurshipTab()).toHaveAttribute('aria-selected', 'true');
   });
 
   it('follows the fragment when it changes', async () => {
@@ -219,6 +228,8 @@ describe('ExperienceColumn', () => {
     expect(port.readHash()).toBe('#portfolio');
     await fireEvent.click(experienceTab());
     expect(port.readHash()).toBe('#experience');
+    await fireEvent.click(entrepreneurshipTab());
+    expect(port.readHash()).toBe('#entrepreneurship');
   });
 
   it('renders copyright text', () => {

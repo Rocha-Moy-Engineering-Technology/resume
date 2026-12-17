@@ -351,23 +351,23 @@ export const PORTFOLIO_ENTRIES: readonly PortfolioEntry[] = [
   {
     title: 'Cecilia (open beta)',
     url: 'https://mariacecilia.app',
-    downloadLabel: 'Download and test on Android',
+    downloadLabel: 'Download on Android or test on the web',
     description:
-      'Built Cecilia, an app that helps women trying to conceive or planning their family understand their fertility day by day, using natural fertility-awareness methods. Women log their cycle and body signs; Cecilia shows whether today is likely fertile, predicts upcoming days, and confirms ovulation only when several signs agree. The open beta is available on Android and the web in English, Spanish, and Brazilian Portuguese.',
+      'Built Cecilia, an app that helps women trying to conceive or planning their family understand their fertility day by day using fertility-awareness methods. Women log their cycle and body signs; Cecilia shows whether today is likely fertile, predicts upcoming days, and confirms the post-ovulation phase only when temperature and cervical mucus signs agree. The open beta is available on Android and the web in English, Spanish, and Brazilian Portuguese.',
   },
   {
     title: 'VoiceDrobe (open beta)',
     url: 'https://voicedrobe.pages.dev/en/',
     downloadLabel: 'Download and test on Mac',
     description:
-      'Built VoiceDrobe, a Mac app for recording voice memos and dictating text. Users can record offline, organize memos with folders and tags, and use a keyboard shortcut to dictate directly into the app they’re working in.',
+      "Built VoiceDrobe, a Mac app for recording voice memos and dictating text. Users can record offline, organize memos with folders and tags, and use a keyboard shortcut to dictate directly into the app they're working in using local speech models on their Mac.",
   },
   {
     title: 'Voice Freedom (noncommercial beta)',
     url: 'https://voicefreedom.pages.dev/en/',
     downloadLabel: 'Download and test on Mac',
     description:
-      'Built Voice Freedom, a Mac app that reads PDFs, other documents, and pasted text aloud. Listeners can choose a voice, adjust the reading speed, and follow along as the app highlights each sentence.',
+      'Built Voice Freedom, a Mac app that reads PDFs, other documents, and pasted text aloud while keeping documents and generated audio in a local library on the Mac. Listeners can choose a voice, adjust the reading speed, follow along as the app highlights each sentence, and pick up where they left off.',
   },
 ] as const;
 

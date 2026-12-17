@@ -91,7 +91,9 @@ test.describe('Contractor Site', () => {
       'Experience',
     ]);
     await expect(tabs.first()).toHaveAttribute('aria-selected', 'true');
-    await expect(page.getByRole('tabpanel', { name: 'Entrepreneurship' })).toBeVisible();
+    await expect(
+      page.getByRole('tabpanel', { name: 'Entrepreneurship' })
+    ).toBeVisible();
   });
 
   test('resume section has portfolio entry', async ({ page }) => {

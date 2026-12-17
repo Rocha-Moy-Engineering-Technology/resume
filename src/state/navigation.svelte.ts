@@ -12,7 +12,7 @@ const TAB_IDS = RESUME_TABS.map((tab) => tab.id);
 export function createNavigationController(
   port: NavigationPort
 ): NavigationController {
-  let activeTab = $state(ResumeTab.Experience);
+  let activeTab = $state(RESUME_TABS[0].id);
 
   function followHash(): void {
     const tab = tabFromHash(port.readHash(), TAB_IDS);

@@ -38,7 +38,7 @@ is this site's own and has no counterpart on the blog.
 
 ## Languages
 
-English is the default and `?lang=en` version; `?lang=pt-BR` selects Brazilian Portuguese. The language links show English/Português from 768 pixels and EN/PT below that, retaining full accessible names and an underlined selected state. They navigate to a new page, opening its default Experience tab. Reload and resume-tab links retain the chosen language. Theme preference stays shared between languages.
+English is the default and `?lang=en` version; `?lang=pt-BR` selects Brazilian Portuguese. The language links show English/Português from 768 pixels and EN/PT below that, retaining full accessible names and an underlined selected state. They navigate to a new page, opening its default Entrepreneurship tab. Reload and resume-tab links retain the chosen language. Theme preference stays shared between languages.
 
 The professional title appears beneath the portrait below 1920 pixels and in the navbar from that width, giving the language controls and translated title enough room. Resume content comes from the language registry in `src/types/resume.ts`; Portuguese text is in `src/types/resume-pt.ts`, and all interface copy is in `src/types/language.ts`.
 
